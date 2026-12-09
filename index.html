@@ -9,39 +9,40 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<!-- 🌙 保存済みテーマを描画前に適用する（ちらつき防止） -->
+<!-- 保存済みテーマを描画前に適用する（ちらつき防止） -->
 <script>
 try {
   var savedTheme = localStorage.getItem("amidaya-theme");
   if (savedTheme === "light" || savedTheme === "dark") {
     document.documentElement.setAttribute("data-theme", savedTheme);
   }
-} catch (e) { /* 🌙 テーマ保存が使えない環境ではダークを既定にする */ }
+} catch (e) { /* テーマ保存が使えない環境ではダークを既定にする */ }
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">あみだや</a>
-    <span class="topbar-links">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
 <header class="site-header" id="top">
-  <div class="wrap">
+  <nav class="topbar" aria-label="サイト">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">あみだや</a>
+      <span class="topbar-links">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
+      </span>
+    </div>
+  </nav>
+  <div class="wrap hero">
     <p class="eyebrow">AMIDAKUJI</p>
     <h1>あみだや</h1>
     <p class="tagline">あみだくじメーカー</p>
   </div>
 </header>
 
-<main class="wrap">
-  <!-- 📝 参加者入力 -->
-  <section class="card">
-    <h2>参加者（上段）</h2>
+<main class="wrap" id="main">
+  <!-- 参加者入力 -->
+  <section class="card" aria-labelledby="participants-heading">
+    <h2 id="participants-heading">参加者（上段）</h2>
     <div id="participantsList" class="edit-list"></div>
     <button id="addParticipant" class="btn btn-sub" type="button">＋ 参加者を追加</button>
     <div class="bulk-block">
@@ -51,9 +52,9 @@ try {
     </div>
   </section>
 
-  <!-- 🎁 結果入力 -->
-  <section class="card">
-    <h2>結果・景品（下段）</h2>
+  <!-- 結果入力 -->
+  <section class="card" aria-labelledby="results-heading">
+    <h2 id="results-heading">結果・景品（下段）</h2>
     <div id="resultsList" class="edit-list"></div>
     <button id="addResult" class="btn btn-sub" type="button">＋ 結果を追加</button>
     <div class="bulk-block">
@@ -64,8 +65,8 @@ try {
     <p class="hint">参加者と結果は同じ数にしてください（行を追加・削除すると自動でそろいます）。入力内容はこのブラウザに自動保存されます。</p>
   </section>
 
-  <!-- 🎛️ 操作ボタン -->
-  <section class="card actions-card">
+  <!-- 操作ボタン -->
+  <section class="card actions-card" aria-label="操作">
     <div class="actions">
       <button id="generateBtn" class="btn btn-primary" type="button">あみだ生成</button>
       <button id="startBtn" class="btn btn-accent" type="button" disabled>スタート</button>
@@ -79,17 +80,17 @@ try {
     <p id="shareMsg" class="share-msg" aria-live="polite"></p>
   </section>
 
-  <!-- 🎨 あみだ表示 -->
-  <section class="card">
+  <!-- あみだ表示 -->
+  <section class="card" aria-label="あみだくじ">
     <div class="canvas-wrap">
       <canvas id="ladderCanvas" width="720" height="600"></canvas>
     </div>
     <p id="statusMsg" class="status-msg" aria-live="polite">参加者と結果を入力して「あみだ生成」を押してください。</p>
   </section>
 
-  <!-- 📋 結果表示 -->
-  <section class="card" id="resultCard" hidden>
-    <h2>結果</h2>
+  <!-- 結果表示 -->
+  <section class="card" id="resultCard" aria-labelledby="result-heading" hidden>
+    <h2 id="result-heading">結果</h2>
     <table class="result-table">
       <thead><tr><th>参加者</th><th></th><th>結果</th></tr></thead>
       <tbody id="resultTableBody"></tbody>
@@ -97,12 +98,21 @@ try {
   </section>
 </main>
 
-<footer class="site-footer wrap">
-  <p>あみだや — 入力内容はブラウザ内でのみ処理されます</p>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <p class="footer-brand">あみだや</p>
+    <p class="footer-desc">あみだくじメーカー — 入力内容はブラウザ内でのみ処理されます</p>
+    <nav class="footer-nav" aria-label="フッター">
+      <a href="#participants-heading">参加者</a>
+      <a href="#results-heading">結果・景品</a>
+      <a href="#result-heading">結果</a>
+      <a href="#top">トップへ戻る</a>
+    </nav>
+  </div>
 </footer>
 
 <script src="app.js"></script>
-<!-- 📦 Service Worker を登録する -->
+<!-- Service Worker を登録する -->
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
