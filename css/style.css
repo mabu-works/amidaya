@@ -1,10 +1,10 @@
 /* ============================================================
-   あみだや スタイル
-   構成: 1. デザイントークン / 2. ベース / 3. レイアウト
-         4. コンポーネント / 5. 印刷
+   🎨 あみだや スタイル
+   構成: デザイントークン / ベース / レイアウト
+         コンポーネント / 印刷
    ============================================================ */
 
-/* ---------- 1. デザイントークン（ダーク既定） ---------- */
+/* ---------- 🎨 デザイントークン（ダーク既定） ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -14,13 +14,13 @@
   --muted: #9db1c7;
   --accent: #6a8dff;
   --accent-2: #2dd4bf;
-  /* 主要ボタン背景専用（白文字とのコントラスト 6.26:1 を確保する濃い青） */
+  /* 📏 主要ボタン背景専用（白文字とのコントラスト 6.26:1 を確保する濃い青） */
   --primary-bg: #3457c9;
   --ok: #34c759;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --bar-bg: rgba(10, 15, 28, 0.82);
   --radius: 18px;
-  /* 従来名のエイリアス */
+  /* 🔖 従来名のエイリアス */
   --card: var(--panel);
   --primary: var(--accent);
   --primary-text: #ffffff;
@@ -29,7 +29,7 @@
   --sub-text: var(--text);
   color-scheme: dark;
 }
-/* ライトテーマ */
+/* 🌞 ライトテーマ */
 :root[data-theme="light"] {
   --bg: #f3f5fa;
   --panel: #ffffff;
@@ -42,7 +42,7 @@
   color-scheme: light;
 }
 
-/* ---------- 2. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 * {
   box-sizing: border-box;
 }
@@ -74,7 +74,7 @@ body {
   outline-offset: 2px;
 }
 
-/* スキップリンク */
+/* 🔗 スキップリンク */
 .skip-link {
   position: absolute;
   left: 12px;
@@ -102,7 +102,7 @@ body {
   }
 }
 
-/* ---------- 3. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 .wrap {
   max-width: 760px;
   margin: 0 auto;
@@ -119,8 +119,8 @@ main.wrap {
   padding-bottom: 0.8rem;
 }
 
-/* ---------- 4. コンポーネント ---------- */
-/* トップバー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🧭 トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -161,7 +161,7 @@ main.wrap {
   line-height: 1;
 }
 
-/* サイトヘッダー（ヒーロー） */
+/* 🏠 サイトヘッダー（ヒーロー） */
 .hero {
   padding: 30px 18px 10px;
   text-align: center;
@@ -194,7 +194,7 @@ main.wrap {
   font-size: 0.95rem;
 }
 
-/* カード */
+/* 🃏 カード */
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -219,7 +219,7 @@ main.wrap {
   background: linear-gradient(180deg, var(--accent), var(--accent-2));
 }
 
-/* 編集リスト */
+/* ✏️ 編集リスト */
 .edit-list {
   display: flex;
   flex-direction: column;
@@ -260,7 +260,7 @@ main.wrap {
   box-shadow: 0 0 0 1px var(--border);
 }
 
-/* ボタン */
+/* 🔘 ボタン */
 .btn {
   appearance: none;
   border: 1px solid var(--border);
@@ -300,7 +300,7 @@ main.wrap {
   font-size: 0.9rem;
 }
 
-/* 操作ボタン */
+/* 🎛️ 操作ボタン */
 .actions-card .actions {
   display: flex;
   flex-wrap: wrap;
@@ -325,7 +325,7 @@ main.wrap {
   min-height: 1.2em;
 }
 
-/* 一括貼り付け */
+/* 📋 一括貼り付け */
 .bulk-block {
   margin-top: 0.8rem;
   display: flex;
@@ -356,7 +356,7 @@ main.wrap {
   align-self: flex-start;
 }
 
-/* あみだ表示 */
+/* 🪜 あみだ表示 */
 .canvas-wrap {
   width: 100%;
   overflow-x: auto;
@@ -369,7 +369,7 @@ canvas#ladderCanvas {
   background: var(--bg);
 }
 
-/* 結果表 */
+/* 📊 結果表 */
 .result-table {
   width: 100%;
   border-collapse: collapse;
@@ -393,7 +393,7 @@ canvas#ladderCanvas {
   font-weight: 700;
 }
 
-/* フッター（ブランド＋説明＋ナビ） */
+/* 📄 フッター（ブランド＋説明＋ナビ） */
 .site-footer {
   color: var(--muted);
   font-size: 0.85rem;
@@ -434,7 +434,7 @@ canvas#ladderCanvas {
   text-decoration: underline;
 }
 
-/* ---------- 5. 印刷（結果表だけを印刷する） ---------- */
+/* ---------- 🖨️ 印刷（結果表だけを印刷する） ---------- */
 @media print {
   body {
     background: #fff;

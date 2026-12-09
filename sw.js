@@ -1,9 +1,9 @@
 // ==========================================
-// Service Worker（オフラインキャッシュ）
+// 📦 Service Worker（オフラインキャッシュ）
 // ==========================================
-// キャッシュ名（アプリのバージョンに合わせて管理する）
+// 🏷️ キャッシュ名（アプリのバージョンに合わせて管理する）
 const CACHE_NAME = "amidaya-v2";
-// キャッシュ対象の中核ファイル
+// 📦 キャッシュ対象の中核ファイル
 const CORE = [
   "./",
   "./index.html",
@@ -14,7 +14,7 @@ const CORE = [
   "./icons/icon-512.png",
 ];
 
-// インストール時に中核ファイルをキャッシュする
+// 📥 インストール時に中核ファイルをキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
@@ -24,7 +24,7 @@ self.addEventListener("install", (event) => {
   );
 });
 
-// 有効化時に古いキャッシュを削除する
+// 🧹 有効化時に古いキャッシュを削除する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -36,7 +36,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// キャッシュ優先で応答し、未キャッシュは取得して保存する
+// 📦 キャッシュ優先で応答し、未キャッシュは取得して保存する
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;

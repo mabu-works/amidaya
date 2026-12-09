@@ -12,7 +12,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
-    <!-- 保存済みテーマを描画前に適用する（ちらつき防止） -->
+    <!-- 🌙 保存済みテーマを描画前に適用する（ちらつき防止） -->
     <script>
       try {
         var savedTheme = localStorage.getItem("amidaya-theme");
@@ -20,7 +20,7 @@
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
       } catch (e) {
-        /* テーマ保存が使えない環境ではダークを既定にする */
+        /* ⚠️ テーマ保存が使えない環境ではダークを既定にする */
       }
     </script>
     <link rel="stylesheet" href="css/style.css" />
@@ -48,7 +48,7 @@
     </header>
 
     <main class="wrap" id="main">
-      <!-- 参加者入力 -->
+      <!-- 👥 参加者入力 -->
       <section class="card" aria-labelledby="participants-heading">
         <h2 id="participants-heading">参加者（上段）</h2>
         <div id="participantsList" class="edit-list"></div>
@@ -66,7 +66,7 @@
         </div>
       </section>
 
-      <!-- 結果入力 -->
+      <!-- 🎁 結果入力 -->
       <section class="card" aria-labelledby="results-heading">
         <h2 id="results-heading">結果・景品（下段）</h2>
         <div id="resultsList" class="edit-list"></div>
@@ -85,7 +85,7 @@
         </p>
       </section>
 
-      <!-- 操作ボタン -->
+      <!-- 🎛️ 操作ボタン -->
       <section class="card actions-card" aria-label="操作">
         <div class="actions">
           <button id="generateBtn" class="btn btn-primary" type="button">あみだ生成</button>
@@ -102,7 +102,7 @@
         <p id="shareMsg" class="share-msg" aria-live="polite"></p>
       </section>
 
-      <!-- あみだ表示 -->
+      <!-- 🪜 あみだ表示 -->
       <section class="card" aria-label="あみだくじ">
         <div class="canvas-wrap">
           <canvas id="ladderCanvas" width="720" height="600"></canvas>
@@ -112,7 +112,7 @@
         </p>
       </section>
 
-      <!-- 結果表示 -->
+      <!-- 📊 結果表示 -->
       <section class="card" id="resultCard" aria-labelledby="result-heading" hidden>
         <h2 id="result-heading">結果</h2>
         <table class="result-table">
@@ -142,7 +142,7 @@
     </footer>
 
     <script src="js/app.js"></script>
-    <!-- Service Worker を登録する -->
+    <!-- 📦 Service Worker を登録する -->
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
