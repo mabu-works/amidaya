@@ -6,18 +6,29 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
-  MIN_ITEMS, MAX_ITEMS,
-  DEFAULT_PARTICIPANTS, DEFAULT_RESULTS,
-  canvasWidthFor, traceDuration, parseBulkText, fitLabel, rowCount,
-  generateRungs, traceOutcome, computeOutcomes,
-  validateStateData, encodeState, decodeState
-} = require("../app.js");
+  MIN_ITEMS,
+  MAX_ITEMS,
+  DEFAULT_PARTICIPANTS,
+  DEFAULT_RESULTS,
+  canvasWidthFor,
+  traceDuration,
+  parseBulkText,
+  fitLabel,
+  rowCount,
+  generateRungs,
+  traceOutcome,
+  computeOutcomes,
+  validateStateData,
+  encodeState,
+  decodeState,
+} = require("../js/app.js");
 
 // 🎲 決定的な乱数（mulberry32）— テストを再現可能にする
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -105,7 +116,10 @@ test("generateRungs never places adjacent rungs in the same row", () => {
           assert.ok(c >= 0 && c <= n - 2, "rung column in range");
         }
         for (let i = 1; i < cols.length; i++) {
-          assert.ok(cols[i] - cols[i - 1] >= 2, "no adjacent rungs (n=" + n + ", seed=" + seed + ")");
+          assert.ok(
+            cols[i] - cols[i - 1] >= 2,
+            "no adjacent rungs (n=" + n + ", seed=" + seed + ")",
+          );
         }
       }
     }
@@ -115,11 +129,18 @@ test("generateRungs never places adjacent rungs in the same row", () => {
 test("generateRungs is deterministic for a seeded RNG and honours edge RNGs", () => {
   const a = generateRungs(6, mulberry32(42));
   const b = generateRungs(6, mulberry32(42));
-  assert.deepEqual(a.map((s) => [...s]), b.map((s) => [...s]));
+  assert.deepEqual(
+    a.map((s) => [...s]),
+    b.map((s) => [...s]),
+  );
 
   // RNG が常に対象確率未満 → 置ける場所すべてに横線（偶数列のみ）
   const dense = generateRungs(5, () => 0);
-  for (const rowSet of dense) assert.deepEqual([...rowSet].sort((x, y) => x - y), [0, 2]);
+  for (const rowSet of dense)
+    assert.deepEqual(
+      [...rowSet].sort((x, y) => x - y),
+      [0, 2],
+    );
   // RNG が常に対象確率以上 → 横線なし
   const empty = generateRungs(5, () => 0.99);
   for (const rowSet of empty) assert.equal(rowSet.size, 0);
@@ -144,8 +165,11 @@ test("computeOutcomes is always a permutation (bijection)", () => {
       const rungs = generateRungs(n, mulberry32(seed * 1000 + n));
       const outcomes = computeOutcomes(rungs, n);
       const sorted = [...outcomes].sort((a, b) => a - b);
-      assert.deepEqual(sorted, Array.from({ length: n }, (_, i) => i),
-        "permutation for n=" + n + ", seed=" + seed);
+      assert.deepEqual(
+        sorted,
+        Array.from({ length: n }, (_, i) => i),
+        "permutation for n=" + n + ", seed=" + seed,
+      );
     }
   }
 });
